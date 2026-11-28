@@ -20,22 +20,23 @@ import Layout from "./Layout";
 // the site header/footer and the category pages do NOT repeat those elements.
 export const TOOL_CATEGORIES = [
   {
-    slug: "revenue-planning",
-    topic: "Revenue planning",
-    label: "Revenue planning",
-    eyebrow: "FORECAST, BUDGET & MEASURE",
-  title: "Revenue planning tools",
-directoryTitle: "Plan Your Organic Revenue.",
-directoryDescription:
-  "Calculate pipeline targets, forecast content returns, and assess the investment needed to reach your goals.",
-intro:
-  "Work backwards from revenue targets, pressure-test your content budget, and see what organic growth needs to deliver.",
-    description:
-      "Free revenue planning calculators for B2B SaaS marketers. Model organic pipeline, content ROI, and campaign performance with practical inputs.",
-    detail:
-      "Turn growth targets into numbers you can actually plan against.",
-    featured: "organic-revenue-calculator",
-  },
+  slug: "marketing-performance",
+  topic: "Marketing Performance",
+  label: "Marketing Performance",
+  eyebrow: "PLANNING, ROI & MEASUREMENT",
+  title: "Marketing Performance Tools",
+  metaTitle: "Free Marketing Performance & ROI Tools | GrowUp",
+  directoryTitle: "Free Tools for Everyday Marketing Tasks.",
+  directoryDescription:
+    "Explore free tools to simplify how you plan and measure your marketing activities.",
+  intro:
+    "Free tools to help B2B SaaS marketers plan their marketing activities, track performance and get more from their budgets.",
+  description:
+    "Free marketing performance tools for B2B SaaS teams. Calculate organic revenue targets, measure content marketing ROI and create campaign tracking URLs.",
+  detail:
+    "Practical tools for marketing planning, ROI calculations and campaign measurement.",
+  featured: "organic-revenue-calculator",
+},
   {
     slug: "ai-search",
     topic: "AI search",
@@ -156,17 +157,36 @@ const CATEGORY_EXTRAS = {
   },
 ],
   },
-  "revenue-planning": {
-    ctaLabel: "CONTENT-LED GROWTH",
-    ctaTitle: "Turn your content budget into a plan.",
-    ctaCopy: "Work with GrowUp to prioritise buyer-intent content and connect SEO investment to qualified opportunities, pipeline and revenue.",
-    ctaButton: "Explore our content services",
-    faqs: [
-      { q: "What can I calculate with these revenue planning tools?", a: "Use the calculators to explore planning scenarios around organic visits, opportunities, conversion rates, content costs and potential returns. Results depend on the assumptions you enter." },
-      { q: "Do these tools predict actual SEO revenue?", a: "No. Forecasts are planning scenarios, not guarantees. Validate inputs with your analytics and CRM data and revise them as real performance becomes available." },
-      { q: "Who should use revenue planning calculators?", a: "Marketing leaders, founders and teams preparing SEO budgets, investment cases or performance targets can use them to make assumptions visible and easier to discuss." },
-    ],
-  },
+  "marketing-performance": {
+  ctaLabel: "B2B SAAS SEO & CONTENT SUPPORT",
+  ctaTitle: "Generate More Qualified Pipeline From Your Marketing Investment.",
+  ctaCopy:
+    "From SEO strategy and content production to revenue attribution, we help B2B SaaS companies generate qualified sales opportunities and measure their contribution to revenue.",
+  ctaButton: "Explore our SEO services",
+
+  faqs: [
+    {
+      q: "What can I use these marketing performance tools for?",
+      a: "Use these tools to calculate organic revenue targets, assess the financial return of your content marketing investment and create consistent campaign tracking URLs.",
+    },
+    {
+      q: "Are these marketing performance tools free to use?",
+      a: "Yes. All tools in this directory are free to use, with no subscription, payment or account required.",
+    },
+    {
+      q: "Can I use these tools to prepare my annual marketing budget?",
+      a: "Yes. Use the Organic Revenue Calculator to establish acquisition requirements and the Content ROI Calculator to assess the customer acquisition and financial return needed to justify your content investment.",
+    },
+    {
+      q: "What data do I need to use these marketing calculators?",
+      a: "Depending on the calculator, you may need your ARR targets, average contract value, sales funnel conversion rates, current organic traffic, content expenditure and gross margin. Use actual CRM and analytics data where available.",
+    },
+    {
+      q: "Can these marketing performance tools replace my analytics platform?",
+      a: "No. These tools support individual planning, calculation and campaign tracking tasks. You still need your CRM and analytics platform to collect performance data, track customer journeys and measure actual marketing results.",
+    },
+  ],
+},
 "ai-search": {
   ctaLabel: "B2B SAAS AI SEARCH SUPPORT",
   ctaTitle: "Want More Buyers Finding Your SaaS Through AI Search?",
@@ -522,7 +542,9 @@ const otherCategories = TOOL_CATEGORIES.filter(
   className="gtc-service-link"
   
 href={
-  category === "technical-seo" || category === "agency-hiring"
+  category === "technical-seo" ||
+  category === "agency-hiring" ||
+  category === "marketing-performance"
     ? SEO_SERVICE_URL
     : category === "ai-search"
       ? AI_SEARCH_SERVICE_URL

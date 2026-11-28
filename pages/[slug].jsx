@@ -143,10 +143,10 @@ const TOOL_SEO = {
 };
 
 const categoryPages = {
-  "Revenue planning": {
-    name: "Revenue Planning",
-    href: "/revenue-planning/",
-  },
+"Marketing Performance": {
+  name: "Marketing Performance",
+  href: "/marketing-performance/",
+},
   "AI search": {
     name: "AI Search",
     href: "/ai-search/",

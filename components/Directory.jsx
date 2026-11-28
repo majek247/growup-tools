@@ -50,7 +50,7 @@ const CATEGORY_LINKS = [
   { label: "Agency Hiring", href: "/agency-hiring/" },
   { label: "AI Search", href: "/ai-search/" },
   { label: "Content Operations", href: "/content-operations/" },
-  { label: "Revenue Planning", href: "/revenue-planning/" },
+  { label: "Marketing Performance", href: "/marketing-performance/" },
   { label: "Technical SEO", href: "/technical-seo/" },
 ];
 
@@ -198,25 +198,25 @@ return (
 
     <div className="homeHeroEyebrow">
       <span className="homeHeroDot" />
-      GROWUP TOOLKIT
+      GROWUP PRODUCTS
     </div>
 
     <h1>
       
-Free Tools for 
+Practical Tools for
       <br />
-   Smarter Marketing.
+B2B SaaS Marketers.
     </h1>
 
     <div className="homeHeroDivider" />
 
     <div className="homeHeroBottom">
       <p>
-A collection of practical SEO and content tools to help B2B SaaS teams work more efficiently and make better commercial decisions.
+Free calculators, templates and SEO tools to help your marketing team save time, reduce manual work and simplify campaign planning and execution.
       </p>
 
       <a href="#directory" className="homeHeroButton">
-        Explore tools
+        Explore products
         <ArrowRight size={20} />
       </a>
     </div>
