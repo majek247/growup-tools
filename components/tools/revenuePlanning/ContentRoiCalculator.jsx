@@ -112,8 +112,25 @@ const TOOLTIPS = {
   "Revenue basis":
     "Choose how your business measures revenue. First-year contract value covers the first 12 months of a signed deal. Total contract value covers the full contract term. Recognised revenue is revenue recorded under your accounting policy. Cash collected is money actually received. For example, a three-year £90,000 contract may have a first-year value of £30,000. Do not mix these measures in one calculation.",
 
-  "How is revenue attributed?":
-    "Choose the method that matches the data available in your CRM. If you know the total value of sourced and influenced deals, use the first option. If your attribution software has already allocated a specific portion of each deal to content, use the second option to avoid applying attribution weights twice.",
+"How is revenue attributed?":
+  <>
+    Choose the method that matches the data available in your CRM.
+    If you know the total value of sourced and influenced deals,
+    use the first option. If your{" "}
+    <a
+      href="https://attribute-iq.com/?utm_source=growup&utm_medium=referral&utm_campaign=content_roi_calculator&utm_content=attribution_tooltip"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="cri-tooltip-link"
+      onClick={(event) => event.stopPropagation()}
+    >
+      attribution software
+    </a>{" "}
+    has already allocated a specific portion of each deal to content,
+    use the second option to avoid applying attribution weights twice.
+  </>,
+
+
 
   "Sourced & influenced revenue":
     "Use this option if your CRM identifies which deals were sourced by content and which deals engaged with content before closing. Enter the full value of each unique deal once. The calculator separates sourced revenue from additional assisted revenue and lets you decide how much credit to assign to assisted deals.",
@@ -135,9 +152,6 @@ const TOOLTIPS = {
 
   "Content-attributed closed-won revenue":
     "Enter the final monetary amount your CRM or attribution platform has already assigned to content across closed-won deals. Use the allocated amount rather than the total value of all influenced deals. This calculator will not apply another attribution weight to this figure.",
-
-  "Open content-influenced pipeline (optional)":
-    "Enter the combined value of unique open opportunities that have engaged with content. Exclude closed-won and closed-lost deals. For example, 12 open opportunities worth £50,000 each represent £600,000 in unweighted pipeline. Open pipeline is reported separately and never included in ROI because it has not yet converted into closed-won business.",
 
 
   // STEP 2 — CONTENT INVESTMENT
@@ -235,11 +249,11 @@ const EMPTY = {
 
 const EXAMPLE = {
   ...EMPTY,
-  window: "Illustrative 12-month reporting period",
+  window: "January – December 2025",
   company: "3200000",
   sourced: "180000",
   influenced: "1200000",
-  pipeline: "2400000",
+pipeline:"",
   credit: 25,
   margin: "80",
   costs: {
@@ -560,10 +574,6 @@ function InfoTooltip({ label, text }) {
         role="tooltip"
         className="cri-tooltip"
       >
-        <span className="cri-tooltip-kicker">
-          FIELD GUIDANCE
-        </span>
-
         <strong className="cri-tooltip-title">
           {label.replace(" (optional)", "")}
         </strong>
@@ -1072,9 +1082,9 @@ export default function ContentRoiCalculator() {
         aria-label="Calculator steps"
       >
         {[
-          "Revenue & attribution",
-          "Content investment",
-          "Review & export",
+          "Revenue & Attribution",
+          "Content Investment",
+          "Review & Export",
         ].map((s, i) => (
           <button
             type="button"
@@ -1131,11 +1141,9 @@ export default function ContentRoiCalculator() {
 
           {step === 0 && (
             <>
-              <h3>What has your content contributed?</h3>
+              <h3>How Much Revenue Has Content Generated?</h3>
               <p className="cri-intro">
-                Use actual closed-won figures from your
-                CRM or finance records, not projected
-                pipeline.
+        Enter the value of closed-won deals your content has sourced or influenced during the reporting period.
               </p>
 
               <div className="cri-grid">
@@ -1161,7 +1169,7 @@ export default function ContentRoiCalculator() {
               {field(
                 "window",
                 "Reporting window",
-                "Use the same scope for revenue and costs, or document any cohort lag.",
+                "Specify the dates covered by your revenue and content expenditure figures.",
                 {
                   prefix: null,
                   type: "text",
@@ -1301,30 +1309,14 @@ export default function ContentRoiCalculator() {
                   "Enter the final allocated amount after your CRM's fractional attribution. Do not apply another discount."
                 )
               )}
-
-              {field(
-                "pipeline",
-                "Open content-influenced pipeline (optional)",
-                "Open opportunities only. Excluded from all return calculations."
-              )}
-
-              <div className="cri-tip">
-                <Info size={17} />
-                <span>
-                  <strong>Count deals, not touchpoints.</strong>{" "}
-                  A deal that engaged with five articles must
-                  not appear five times in the revenue total.
-                </span>
-              </div>
             </>
           )}
 
           {step === 1 && (
             <>
-              <h3>How much did your content cost?</h3>
+              <h3>How Much Have You Spent on Content?</h3>
               <p className="cri-intro">
-                Include the full investment associated with
-                the content programme and reporting scope.
+            Account for everything your business has spent on producing, managing and promoting content during this period.
               </p>
 
               <div className="cri-choices">
@@ -1387,7 +1379,7 @@ export default function ContentRoiCalculator() {
 
               <div className="cri-inset">
                 <span className="cri-kicker">
-                  OPTIONAL FINANCE VIEW
+                  OPTIONAL ROI ADJUSTMENT
                 </span>
                 <TooltipHeading>
   Account for product delivery costs
@@ -2119,6 +2111,7 @@ const css=`
 .cri-info-wrap.is-open .cri-tooltip {
   opacity: 1;
   visibility: visible;
+  pointer-events: auto;
   transform: translate(-50%, 0);
 }
 
@@ -2126,23 +2119,49 @@ const css=`
   .cri-info-wrap:hover .cri-tooltip {
     opacity: 1;
     visibility: visible;
+    pointer-events: auto;
     transform: translate(-50%, 0);
   }
+}
+
+/* Bridge the gap between the icon and tooltip */
+
+.cri-tooltip::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 14px;
+  background: transparent;
+}
+
+/* AttributeIQ referral link */
+
+.cri-root .cri-tooltip-link {
+  display: inline;
+  color: #167273;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(22, 114, 115, .45);
+  text-underline-offset: 3px;
+  transition: color .18s ease;
+}
+
+.cri-root .cri-tooltip-link:hover {
+  color: #073b3b;
+  text-decoration-color: #073b3b;
+}
+
+.cri-root .cri-tooltip-link:focus-visible {
+  outline: 2px solid #167273;
+  outline-offset: 3px;
 }
 
 
 /* Tooltip typography */
 
-.cri-tooltip .cri-tooltip-kicker {
-  display: block;
-
-  font-size: 9px;
-  font-weight: 800;
-  line-height: 1.5;
-
-  letter-spacing: .13em;
-  color: #167273;
-}
+ 
 
 .cri-tooltip .cri-tooltip-title {
   display: block;
